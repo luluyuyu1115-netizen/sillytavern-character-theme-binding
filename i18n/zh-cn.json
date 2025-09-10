@@ -1,0 +1,23 @@
+{
+  "theme_binding_title": "角色主题绑定器",
+  "theme_binding_description": "为不同角色卡绑定专属美化主题",
+  "settings_title": "角色主题绑定设置",
+  "enable_binding": "启用主题绑定",
+  "auto_switch": "自动切换主题",
+  "show_notifications": "显示切换通知",
+  "fallback_theme": "回退主题",
+  "none": "无",
+  "bindings_management": "角色主题绑定管理",
+  "character_name": "角色名称",
+  "bound_theme": "绑定主题",
+  "no_binding": "无绑定",
+  "preview": "预览",
+  "refresh_list": "刷新绑定列表",
+  "theme_applied": "已切换到主题",
+  "list_refreshed": "已刷新绑定列表",
+  "binding_updated": "绑定已更新",
+  "theme_load_failed": "主题加载失败",
+  "no_character_selected": "没有选中的角色",
+  "scanning_themes": "正在扫描主题...",
+  "themes_found": "发现主题"
+}

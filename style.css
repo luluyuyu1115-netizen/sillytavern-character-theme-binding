@@ -1,0 +1,492 @@
+/* 角色主题绑定插件样式 */
+
+#theme-binding-panel {
+    /* 使用 SillyTavern 默认的扩展面板样式 */
+}
+
+/* 绑定按钮样式 */
+#save-bindings-btn {
+    background: var(--SmartThemeQuoteColor, #4a9eff);
+    color: var(--SmartThemeBodyColor, #fff);
+    border: 1px solid var(--SmartThemeBorderColor, #4a9eff);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#save-bindings-btn:hover {
+    background: var(--SmartThemeEmColor, #66b3ff);
+    transform: translateY(-1px);
+}
+
+/* 解除绑定模式的按钮样式 */
+#save-bindings-btn.unbind-mode {
+    background: #ff6b6b;
+    border-color: #ff6b6b;
+    color: #fff;
+}
+
+#save-bindings-btn.unbind-mode:hover {
+    background: #ff8e8e;
+    border-color: #ff8e8e;
+}
+
+/* 绑定状态指示器 */
+.binding-status {
+    margin-left: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 500;
+    display: inline-block;
+    min-width: 60px;
+    text-align: center;
+}
+
+.binding-status.bound {
+    background: #28a745;
+    color: white;
+    border: 1px solid #1e7e34;
+}
+
+.binding-status.unbound {
+    background: #6c757d;
+    color: white;
+    border: 1px solid #495057;
+}
+
+.setting-group {
+    margin-bottom: 10px;
+}
+
+.setting-group label {
+    color: var(--SmartThemeQuoteColor, #ccc);
+    font-weight: 500;
+}
+
+.setting-group select {
+    background: var(--SmartThemeEmColor, #333);
+    color: var(--SmartThemeQuoteColor, #fff);
+    border: 1px solid var(--SmartThemeBorderColor, #555);
+    border-radius: 6px;
+    padding: 8px 12px;
+    width: 100%;
+}
+
+/* 按钮容器布局 */
+.buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* 主操作按钮 */
+.primary-action {
+    width: 100%;
+    font-weight: 500;
+}
+
+/* 辅助按钮容器 */
+.secondary-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* 辅助操作按钮 */
+.secondary-action {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px !important;
+    padding: 6px 8px !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* 危险操作按钮样式 */
+.secondary-action.danger {
+    background: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: white !important;
+}
+
+.secondary-action.danger:hover {
+    background: #c82333 !important;
+    border-color: #bd2130 !important;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+    .secondary-buttons {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .secondary-action {
+        width: 100%;
+        flex: none;
+    }
+}
+
+/* 平板端适配 */
+@media (max-width: 768px) and (min-width: 601px) {
+    .secondary-buttons {
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .secondary-action {
+        flex: 0 1 auto;
+        min-width: 80px;
+    }
+}
+
+.setting-group select:focus {
+    border-color: var(--SmartThemeQuoteColor, #777);
+    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3); /* 调整焦点阴影 */
+}
+
+#character-theme-bindings {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--SmartThemeBorderColor, #444);
+}
+
+.bindings-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 6px;
+    background: var(--SmartThemeEmColor, #1a1a1a);
+}
+
+.binding-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #333);
+    gap: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.binding-item:last-child {
+    border-bottom: none;
+}
+
+.binding-item:hover {
+    background: var(--SmartThemeBodyColor, #2a2a2a);
+}
+
+.character-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.character-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--SmartThemeBorderColor, #555);
+    background: var(--SmartThemeEmColor, #333);
+    flex-shrink: 0;
+}
+
+.character-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.character-name {
+    color: var(--SmartThemeQuoteColor, #fff);
+    font-weight: 500;
+    font-size: 14px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.character-id {
+    color: #888 !important;
+    font-size: 11px !important;
+    font-family: monospace;
+    opacity: 0.7;
+}
+
+.theme-selector {
+    flex: 0 0 150px;
+}
+
+.theme-select {
+    width: 100%;
+    background: var(--SmartThemeEmColor, #333);
+    color: var(--SmartThemeQuoteColor, #fff);
+    border: 1px solid var(--SmartThemeBorderColor, #555);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.theme-select:focus {
+    outline: none;
+    border-color: var(--SmartThemeQuoteColor, #777);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.apply-theme-btn {
+    background: linear-gradient(45deg, #4a9eff, #00d4ff);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 0 0 auto;
+}
+
+.apply-theme-btn:hover {
+    background: linear-gradient(45deg, #3a8eef, #00c4ef);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(74, 158, 255, 0.3);
+}
+
+.apply-theme-btn:active {
+    transform: translateY(0);
+}
+
+#refresh-bindings {
+    background: var(--SmartThemeEmColor, #444);
+    color: var(--SmartThemeQuoteColor, #fff);
+    border: 1px solid var(--SmartThemeBorderColor, #666);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#refresh-bindings:hover {
+    background: var(--SmartThemeBodyColor, #555);
+    border-color: var(--SmartThemeQuoteColor, #888);
+}
+
+/* 按钮样式优化 */
+#save-bindings-btn, #debug-test-btn, #sync-current-char-btn {
+    padding: 10px 20px; /* 增加内边距 */
+    font-size: 14px; /* 增加字号 */
+    font-weight: 500;
+    border-radius: 6px; /* 增加圆角 */
+    transition: all 0.2s ease;
+}
+
+#save-bindings-btn {
+    background: linear-gradient(45deg, #007bff, #00c7ff); /* 调整渐变色 */
+}
+
+#save-bindings-btn:hover {
+    background: linear-gradient(45deg, #0069d9, #00b0e6);
+    transform: translateY(-2px); /* 增加悬停效果 */
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); /* 调整悬停阴影 */
+}
+
+#debug-test-btn {
+    background: linear-gradient(45deg, #4CAF50, #66bb6a); /* 调整渐变色 */
+}
+
+#debug-test-btn:hover {
+    background: linear-gradient(45deg, #449d44, #5cb85c);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+}
+
+#sync-current-char-btn {
+    background: linear-gradient(45deg, #ff9800, #ffc107); /* 橙色渐变 */
+    color: white;
+    border: none;
+}
+
+#sync-current-char-btn:hover {
+    background: linear-gradient(45deg, #f57c00, #ffb300);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 152, 0, 0.4);
+}
+
+/* 移除调试面板的临时样式，如果不需要的话 */
+#theme-binding-debug-panel div[style*="border: 1px solid #4CAF50"] {
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#theme-binding-debug-panel h3[style*="color: #4CAF50"] {
+    color: var(--SmartThemeQuoteColor, #fff) !important;
+    text-align: left !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 10px !important;
+}
+
+#theme-binding-debug-panel p[style*="color: #fff"] {
+    display: none; /* 隐藏调试信息 */
+}
+
+#theme-binding-debug-panel div strong[style*="color: #4CAF50"],
+#theme-binding-debug-panel div span[style*="color: #ccc"] {
+    color: var(--SmartThemeQuoteColor, #ccc) !important;
+}
+
+/* 将插件主面板的ID从 `theme-binding-debug-panel` 改为 `theme-binding-panel` */
+#theme-binding-debug-panel {
+    /* 移除所有直接在HTML中定义的内联样式，统一通过CSS控制 */
+    padding: 0px !important; /* 清除原来的padding */
+    border: none !important; /* 清除原来的border */
+    border-radius: 0px !important; /* 清除原来的border-radius */
+    margin-bottom: 0px !important; /* 清除原来的margin-bottom */
+    background: none !important; /* 清除原来的background */
+}
+
+/* 调试面板样式 */
+.debug-panel {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid #ffa500;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.debug-panel h4 {
+    color: #ffa500;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.debug-item {
+    margin-bottom: 5px;
+    color: var(--SmartThemeQuoteColor, #ccc);
+}
+
+.debug-item strong {
+    color: var(--SmartThemeQuoteColor, #fff);
+}
+
+.debug-actions {
+    margin-top: 10px;
+}
+
+.debug-actions button {
+    margin-right: 5px;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+#debug-log-area {
+    width: 100%;
+    height: 80px;
+    background: #000;
+    color: #0f0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 11px;
+    border: 1px solid #333;
+    padding: 5px;
+    resize: vertical;
+    min-height: 60px;
+    max-height: 200px;
+}
+
+/* 滚动条样式 */
+.bindings-container::-webkit-scrollbar,
+#debug-log-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.bindings-container::-webkit-scrollbar-track,
+#debug-log-area::-webkit-scrollbar-track {
+    background: var(--SmartThemeEmColor, #1a1a1a);
+    border-radius: 4px;
+}
+
+.bindings-container::-webkit-scrollbar-thumb,
+#debug-log-area::-webkit-scrollbar-thumb {
+    background: var(--SmartThemeBorderColor, #444);
+    border-radius: 4px;
+}
+
+.bindings-container::-webkit-scrollbar-thumb:hover,
+#debug-log-area::-webkit-scrollbar-thumb:hover {
+    background: var(--SmartThemeQuoteColor, #666);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .binding-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .character-info {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .theme-selector {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+    
+    .apply-theme-btn {
+        align-self: flex-end;
+    }
+    
+    .debug-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .debug-actions button {
+        flex: 1;
+        min-width: 80px;
+        margin-right: 0;
+    }
+}
+
+/* 加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 50%;
+    border-top-color: var(--SmartThemeQuoteColor, #fff);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 通知样式增强 */
+.toast-info {
+    background: linear-gradient(45deg, #4a9eff, #00d4ff) !important;
+}
+
+/* 折叠面板状态指示 */
+#theme-binding-panel .inline-drawer-content[style*="display: none"] + * .refresh-bindings {
+    opacity: 0.5;
+}
